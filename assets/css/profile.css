@@ -1,0 +1,35 @@
+/* UniFind - profile.css: giao diện riêng của trang hồ sơ cá nhân (dùng kèm style_chung.css) */
+
+.profile { max-width: 1100px; margin: 0 auto; padding: 40px 24px 72px; }
+.profile__title { font-size: 32px; font-weight: 800; color: var(--uf-navy); letter-spacing: -.01em; }
+.profile__sub { margin-top: 6px; font-size: 17px; color: var(--uf-muted); }
+.profile__grid { display: grid; grid-template-columns: 320px 1fr; gap: 28px; margin-top: 32px; align-items: start; }
+.profile__forms { display: grid; gap: 28px; }
+
+/* Thẻ tóm tắt bên trái */
+.profile-card { justify-items: center; text-align: center; gap: var(--uf-space-3) !important; position: sticky; top: 120px; }
+.profile-card__avatar {
+    display: grid; place-items: center; width: 96px; height: 96px; border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #00c2ff); color: #fff; font-size: 40px; font-weight: 800;
+}
+.profile-card__name { font-size: 22px; font-weight: 700; color: var(--uf-navy); }
+.profile-card__email { color: var(--uf-muted); word-break: break-all; }
+.profile-card__facts { width: 100%; margin: 12px 0 0; display: grid; gap: 0; text-align: left; border-top: 1px solid var(--uf-border); }
+.profile-card__facts div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--uf-border); font-size: 15px; }
+.profile-card__facts div:last-child { border-bottom: 0; }
+.profile-card__facts dt { color: var(--uf-muted); }
+.profile-card__facts dd { margin: 0; text-align: right; overflow-wrap: anywhere; font-weight: 600; color: var(--uf-navy); }
+
+@media (max-width: 900px) {
+    .profile__grid { grid-template-columns: 1fr; }
+    .profile-card { position: static; }
+}
+@media (max-width: 720px) {
+    .profile { padding: 24px 16px 48px; }
+    .profile__title { font-size: 26px; }
+}
+
+/* Chống tràn ngang trên màn hình hẹp */
+.profile__grid > *, .profile__forms > * { min-width: 0; }
+.profile-card { width: 100%; overflow-wrap: anywhere; }
+.profile > .alert { margin-bottom: 20px; }

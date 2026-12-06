@@ -1,0 +1,54 @@
+/* UniFind - trang-chu.css: giao diện riêng của trang chủ (dùng kèm style_chung.css) */
+
+
+/* ----- Banner chào + tìm kiếm ----- */
+.hero { background: #d6e6ff; }
+.hero__inner { position: relative; max-width: 1440px; margin: 0 auto; padding: 40px 40px 68px; min-height: 310px; }
+.hero__title { font-size: 34px; font-weight: 800; color: var(--uf-navy); letter-spacing: -.01em; }
+.hero__sub { margin-top: 10px; font-size: 20px; color: var(--uf-navy); }
+.hero__art {
+    position: absolute; right: 30px; bottom: 0; width: 238px; height: auto; pointer-events: none;
+    -webkit-mask-image: linear-gradient(to right, transparent 22%, #000 48%);
+    mask-image: linear-gradient(to right, transparent 22%, #000 48%);
+}
+
+.search {
+    position: relative; z-index: 1; display: flex; align-items: center;
+    margin-top: 32px; width: calc(100% - 270px); max-width: 1130px; min-height: 74px;
+    background: #fff; border-radius: var(--uf-radius-sm); padding: 0 8px 0 8px;
+    box-shadow: var(--uf-shadow-sm);
+}
+.search__q { flex: 1; min-width: 0; height: 58px; padding: 0 8px; border: 0; outline: 0; font-size: 17px; background: transparent; }
+.search__q::placeholder, .search__sel { color: var(--uf-muted); }
+.search__sel {
+    height: 58px; padding: 0 12px; border: 0; border-left: 1px solid var(--uf-border);
+    background: transparent; font-size: 17px; outline: 0; cursor: pointer;
+}
+.search__btn {
+    display: grid; place-items: center; width: 68px; height: 58px; margin-left: 8px;
+    border: 0; border-radius: var(--uf-radius-sm); background: var(--uf-blue); color: #fff;
+}
+.search__btn:hover { background: var(--uf-blue-dark); }
+.search__btn .icon { width: 28px; height: 28px; }
+.search :focus-visible { outline: 2px solid var(--uf-blue); outline-offset: -2px; border-radius: 6px; }
+
+/* ----- Nội dung ----- */
+.page-home .container { max-width: 1440px; padding: 0 40px 64px; }
+.actions { display: flex; justify-content: center; gap: 36px; margin: 30px 0 48px; flex-wrap: wrap; }
+
+/* ----- Máy tính bảng & điện thoại ----- */
+@media (max-width: 1100px) {
+    .hero__art { display: none; }
+    .search { width: 100%; }
+}
+@media (max-width: 720px) {
+    .page-home .container { padding: 0 16px 40px; }
+    .hero__inner { padding: 24px 16px 32px; min-height: 0; }
+    .hero__title { font-size: 24px; }
+    .hero__sub { font-size: 16px; }
+    .search { flex-wrap: wrap; padding: 8px; gap: 4px; }
+    .search__q { flex: 1 1 100%; border-bottom: 1px solid var(--uf-border); }
+    .search__sel { flex: 1 1 30%; border-left: 0; padding: 0 4px; font-size: 15px; }
+    .search__btn { flex: 1 1 100%; margin: 4px 0 0; }
+    .actions { gap: 12px; margin: 20px 0 32px; }
+}
